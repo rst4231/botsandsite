@@ -83,20 +83,8 @@ test('retired contact sync is not copied or exposed by the build', () => {
   assert.equal(groupBotFunctions(discoverBotFunctions(root)).some((group) => group.id === 'sendpulse'), false);
 });
 
-test('calendar surface renders grouped function blocks and rich details', () => {
+test('calendar opens directly without the functions panel', () => {
   const page = fs.readFileSync(path.join(process.cwd(), 'patches', 'calendar-page.jsx'), 'utf8');
-  const build = fs.readFileSync(path.join(process.cwd(), 'patches', 'calendar-build.cjs'), 'utf8');
-  const css = fs.readFileSync(path.join(process.cwd(), 'patches', 'bot-functions.css'), 'utf8');
-  assert.match(page, /BOT_FUNCTIONS/);
-  assert.match(page, /BOT_FUNCTION_GROUPS/);
-  assert.match(page, /<details className="bot-functions">/);
-  assert.match(page, /Все функции бота/);
-  assert.match(page, /bot-functions__group/);
-  assert.match(page, /bot-functions__details/);
-  assert.match(page, /group\.items\.map/);
-  assert.match(build, /writeBotFunctionCatalog/);
-  assert.match(build, /bot-functions\.css/);
-  assert.match(css, /\.bot-functions__toggle/);
-  assert.match(css, /\.bot-functions__group/);
-  assert.match(css, /\.bot-functions__details/);
+  assert.doesNotMatch(page, /BotFunctions|BOT_FUNCTIONS|BOT_FUNCTION_GROUPS|bot-functions__|Все функции бота/);
+  assert.match(page, /<PublicationCalendarClient items=\{items\} next=\{next\} \/>/);
 });

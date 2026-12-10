@@ -3,7 +3,6 @@ import { getCache } from '@vercel/functions';
 import { loadRuntimeContentIssue } from '../lib/runtime-content-issue.mjs';
 import { listQueuePosts } from '../lib/content-queue-client.mjs';
 import PublicationCalendarClient from './publication-calendar-client.jsx';
-import { BOT_FUNCTIONS, BOT_FUNCTION_GROUPS } from './bot-functions.generated.js';
 import {
   buildPublicationCalendar,
   calendarPreparedPreview,
@@ -56,49 +55,6 @@ async function addPreparedContent(items) {
   });
 }
 
-function BotFunctions() {
-  return (
-    <details className="bot-functions">
-      <summary className="bot-functions__toggle">
-        <span>Функции</span>
-        <span className="bot-functions__count">{BOT_FUNCTIONS.length}</span>
-      </summary>
-      <div className="bot-functions__panel">
-        <div className="bot-functions__header">
-          <strong>Все функции бота</strong>
-          <span>Список обновляется автоматически вместе с функциями проекта.</span>
-        </div>
-        <div className="bot-functions__groups">
-          {BOT_FUNCTION_GROUPS.map((group) => (
-            <section className={`bot-functions__group bot-functions__group--${group.id}`} key={group.id}>
-              <div className="bot-functions__group-header">
-                <div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                </div>
-                <span>{group.items.length}</span>
-              </div>
-              <div className="bot-functions__group-list">
-                {group.items.map((item) => (
-                  <div className="bot-functions__item" key={item.id}>
-                    <strong>{item.title}</strong>
-                    <p>{item.description}</p>
-                    {item.details?.length ? (
-                      <ul className="bot-functions__details">
-                        {item.details.map((detail) => <li key={detail}>{detail}</li>)}
-                      </ul>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-      </div>
-    </details>
-  );
-}
-
 export default async function Page() {
   const now = new Date();
   const items = await addPreparedContent(buildPublicationCalendar(now, 30));
@@ -107,7 +63,6 @@ export default async function Page() {
     <>
       <title>Помощник</title>
       <main className="publication-calendar-page">
-        <BotFunctions />
         <PublicationCalendarClient items={items} next={next} />
       </main>
     </>
