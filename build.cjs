@@ -18,6 +18,11 @@ execFileSync('tar', ['-xzf', archivePath, '-C', cwd], { stdio: 'inherit' });
 if (canonicalPackageJson) fs.writeFileSync(packageJsonPath, canonicalPackageJson);
 if (canonicalPackageLock) fs.writeFileSync(packageLockPath, canonicalPackageLock);
 
+// The restored source archive may still contain the retired contact sync.
+for (const relativePath of ['app/api/sendpulse/business-sync', 'lib/sendpulse-business-sync']) {
+  fs.rmSync(path.join(cwd, relativePath), { recursive: true, force: true });
+}
+
 function copyPatch(source, target) {
   const from = path.join(cwd, 'patches', source);
   const to = path.join(cwd, target);
@@ -55,9 +60,6 @@ copyPatch('prepared-generator.js', 'lib/prepared-generator.js');
 copyPatch('prepared-generate-route.js', 'app/api/cron/prepare/route.js');
 copyPatch('prepared-generate-route.js', 'app/api/cron/prepare-recovery/route.js');
 copyPatch('prepared-publish-now-route.js', 'app/api/content/publish-now/route.js');
-copyPatch('sendpulse-business-sync/client.mjs', 'lib/sendpulse-business-sync/client.mjs');
-copyPatch('sendpulse-business-sync/sync.mjs', 'lib/sendpulse-business-sync/sync.mjs');
-copyPatch('sendpulse-business-sync-route.js', 'app/api/sendpulse/business-sync/route.js');
 
 const preparedContentPath = path.join(cwd, 'lib', 'prepared-content.js');
 let preparedContent = fs.readFileSync(preparedContentPath, 'utf8');
