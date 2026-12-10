@@ -8,7 +8,7 @@ export function queueConfigured() {
   return queueConfig().configured;
 }
 
-async function queueRequest(path, { method = 'GET', body = null, allow404 = false } = {}) {
+async function queueRequest(path, { method = 'GET', body = null, allow404 = false, createOnly = false } = {}) {
   const config = queueConfig();
   if (!config.configured) {
     if (allow404) return null;
@@ -19,6 +19,7 @@ async function queueRequest(path, { method = 'GET', body = null, allow404 = fals
     method,
     headers: {
       authorization: `Bearer ${config.apiKey}`,
+      ...(createOnly ? { 'if-none-match': '*' } : {}),
       ...(body === null ? {} : { 'content-type': 'application/json' }),
     },
     ...(body === null ? {} : { body: JSON.stringify(body) }),
@@ -66,4 +67,20 @@ export async function patchQueuePostStatus(dateKey, status) {
 export async function deleteQueuePost(dateKey) {
   if (!queueConfigured()) return { ok: true, skipped: 'Content queue API is not configured' };
   return queueRequest(`/posts/${encodeURIComponent(dateKey)}`, { method: 'DELETE' });
+}
+
+export async function insertQueuePost(item) {
+  const data = await queueRequest(`/posts/${encodeURIComponent(item.dateKey)}`, { method: 'PUT', body: item, createOnly: true });
+  if (!data?.item || typeof data.created !== 'boolean') throw new Error('Invalid queue insert response');
+  return data;
+}
+export async function requestQueueAi(purpose, messages) {
+  const data = await queueRequest('/ai/generate', { method: 'POST', body: { purpose, messages } });
+  if (!data?.result || typeof data.result !== 'object' || Array.isArray(data.result)) throw new Error('Invalid Workers AI response');
+  return data.result;
+}
+export async function getQueueAiConfig() {
+  const data = await queueRequest('/ai/config');
+  if (typeof data?.config?.enabled !== 'boolean') throw new Error('Workers AI config unavailable');
+  return data.config;
 }

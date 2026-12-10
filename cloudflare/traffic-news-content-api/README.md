@@ -1,0 +1,1 @@
+Apply migration to existing traffic-news-content D1. Deploy worker.mjs with AI binding and preserve DB, API_KEY, existing routes and settings. Configure enabled, model, editorial_prompt in content_ai_settings without deployment. Deploy Vercel after worker is ready. Existing event web search and monthly template are retained. No additional cron.

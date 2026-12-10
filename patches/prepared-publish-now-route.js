@@ -1,6 +1,8 @@
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
+import { waitUntil } from '@vercel/functions';
+import { appendNextQueuePost } from '../../../../lib/prepared-generator.js';
 import { authorizedContentRequest } from '../../../../lib/content-auth.js';
 import { publishPreparedForToday } from '../../../../lib/prepared-content.js';
 
@@ -30,6 +32,7 @@ export async function POST(request) {
   }
   try {
     const result = await publishPreparedForToday();
+    if (result?.ok !== false && result?.queueDeleted === true) waitUntil(appendNextQueuePost(new Date(), 3).catch(error => console.error('CONTENT_QUEUE_TAIL_APPEND_ERROR', String(error))));
     return Response.json(result, { status: result?.ok === false ? 502 : 200 });
   } catch (error) {
     console.error('MANUAL_PREPARED_PUBLICATION_ERROR', error);

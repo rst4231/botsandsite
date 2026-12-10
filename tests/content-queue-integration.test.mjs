@@ -26,7 +26,7 @@ test('generator uses D1 queue before AI fallback, retries failures and can appen
   assert.match(source, /semantically repeats earlier content/);
   assert.match(source, /maxAttempts/);
   assert.match(source, /nextScheduledDateAfter/);
-  assert.match(source, /putQueuePost\(item\)/);
+  assert.match(source, /insertQueuePost\(item\)/);
 });
 
 test('publish cron self-heals only when needed and appends one new tail post in the background', () => {

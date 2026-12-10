@@ -119,7 +119,7 @@ function telegramText(item) {
   return `<b>${escapeHtml(item.title)}</b>\n\n${escapeHtml(item.description)}${TELEGRAM_FOOTER}`;
 }
 
-function validatePreparedItem(input, now = new Date()) {
+export function validatePreparedItem(input, now = new Date()) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Prepared content payload is invalid');
   const today = kindForDate(now);
   if (!today.kind) throw new Error('No publication is scheduled for today');
