@@ -36,13 +36,13 @@ test('sends the prepared five-slide post to a private Telegram chat without publ
   const links = [...media[0].caption.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
   assert.deepEqual(links.map((link) => [link[1], link[2]]), [
     [target, 'Научиться лить'],
-    [target, 'Войти в команду'],
+    ['https://app.lava.top/products/cfdceb95-cf9d-49d6-babc-736ade4edbc6', 'Руководство от А до Я'],
   ]);
   assert.equal(media[0].parse_mode, 'HTML');
   assert.match(media[0].caption, /\n\n• <a href=/);
   assert.equal((media[0].caption.match(/<\/a>\n• <a href=/g) || []).length, 1);
   assert.doesNotMatch(media[0].caption, /<\/a> \| <a href=/);
-  assert.doesNotMatch(media[0].caption, /О нас|Кейсы|Руководства|app\.lava\.top/);
+  assert.doesNotMatch(media[0].caption, /О нас|Кейсы|Войти в команду|Руководства/);
 });
 
 test('build removes the obsolete query-secret preview route', () => {

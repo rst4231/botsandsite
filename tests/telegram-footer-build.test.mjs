@@ -22,9 +22,9 @@ test('fails loudly if Telegram footer marker is missing', () => {
 test('new Telegram footer has two labels and the original bot link', () => {
   const target = 'https://t.me/rstshelp_bot?start=6671465ac84ab24b4702fa27';
   const links = [...TELEGRAM_FOOTER_LINE.matchAll(/href="([^"]+)">([^<]+)<\/a>/g)];
-  assert.deepEqual(links.map((link) => [link[1], link[2]]), [[target, 'Научиться лить'], [target, 'Войти в команду']]);
+  assert.deepEqual(links.map((link) => [link[1], link[2]]), [[target, 'Научиться лить'], ['https://app.lava.top/products/cfdceb95-cf9d-49d6-babc-736ade4edbc6', 'Руководство от А до Я']]);
   assert.match(TELEGRAM_FOOTER_LINE, /• <a href=/);
   assert.equal((TELEGRAM_FOOTER_LINE.match(/<\/a>\\n• <a href=/g) || []).length, 1);
   assert.doesNotMatch(TELEGRAM_FOOTER_LINE, /<\/a> \| <a href=/);
-  assert.doesNotMatch(TELEGRAM_FOOTER_LINE, /О нас|Кейсы|Руководства|app\.lava\.top/);
+  assert.doesNotMatch(TELEGRAM_FOOTER_LINE, /О нас|Кейсы|Войти в команду|Руководства/);
 });
