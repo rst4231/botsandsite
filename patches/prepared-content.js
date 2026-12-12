@@ -309,139 +309,72 @@ function vkText(item) {
 
 function slideNode(slide, index, total) {
   const number = String(index + 1).padStart(2, '0');
-  const isFirst = index === 0;
-  const isLast = index === total - 1;
+  const label = index === 0 ? 'РАЗБОР' : index === total - 1 ? 'ВЫВОД' : 'ПО ШАГАМ';
+  const title = String(slide.title || '');
+  const body = String(slide.body || '');
+  // Keep the full prepared text readable in a square, including long queue items.
+  const titleSize = title.length > 65 ? 54 : title.length > 42 ? 62 : 74;
+  const bodySize = body.length > 240 ? 32 : body.length > 160 ? 36 : 40;
+  const el = React.createElement;
+  const navy = '#14243F';
+  const paths = [
+    ['M9 18h6M10 21h4M8 15c0-2-3-3-3-7a7 7 0 0 1 14 0c0 4-3 5-3 7v1H8z'],
+    ['M3 6h18M3 12h18M3 18h18', 'M8 3v6M16 9v6M10 15v6'],
+    ['M3 20V4M3 20h18M6 15l5-5 4 3 6-8M16 5h5v5'],
+    ['M4 20v-6h4v6zM10 20v-10h4v10zM16 20V5h4v15z'],
+    ['M4 12l5 5L20 6'],
+  ];
+  const glyph = paths[index % paths.length];
 
-  return React.createElement(
-    'div',
-    {
-      style: {
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        position: 'relative',
-        overflow: 'hidden',
-        background: '#ffffff',
-        color: '#111111',
-        fontFamily: 'Arial, sans-serif',
-        padding: '76px',
-      },
-    },
-    React.createElement('div', {
-      style: {
-        position: 'absolute',
-        width: '420px',
-        height: '420px',
-        borderRadius: '999px',
-        background: 'rgba(26, 105, 255, 0.12)',
-        top: '-160px',
-        right: '-100px',
-      },
-    }),
-    React.createElement('div', {
-      style: {
-        position: 'absolute',
-        width: '330px',
-        height: '330px',
-        borderRadius: '999px',
-        background: 'rgba(255, 122, 0, 0.12)',
-        bottom: '-120px',
-        left: '-80px',
-      },
-    }),
-    React.createElement(
-      'div',
-      {
-        style: {
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          border: '2px solid rgba(17, 17, 17, 0.08)',
-          borderRadius: '46px',
-          background: 'rgba(255,255,255,0.86)',
-          boxShadow: '0 30px 90px rgba(17, 17, 17, 0.10)',
-          padding: '64px',
-        },
-      },
-      React.createElement(
-        'div',
-        { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-        React.createElement('div', {
-          style: {
-            fontSize: '28px',
-            fontWeight: 700,
-            color: isLast ? '#ff7a00' : '#1269ff',
-            letterSpacing: '0.06em',
-          },
-        }, isFirst ? 'РАЗБОР' : isLast ? 'ВЫВОД' : 'ПО ШАГАМ'),
-        React.createElement('div', {
-          style: {
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '82px',
-            height: '50px',
-            borderRadius: '999px',
-            background: '#111111',
-            color: '#ffffff',
-            fontSize: '24px',
-            fontWeight: 700,
-          },
-        }, `${number}/${String(total).padStart(2, '0')}`),
-      ),
-      React.createElement(
-        'div',
-        { style: { display: 'flex', flexDirection: 'column', gap: '38px' } },
-        React.createElement('div', {
-          style: {
-            fontSize: isFirst ? '76px' : '62px',
-            lineHeight: 1.03,
-            fontWeight: 800,
-            letterSpacing: '-0.045em',
-            maxWidth: '890px',
-          },
-        }, slide.title),
-        React.createElement('div', {
-          style: {
-            width: '110px',
-            height: '10px',
-            borderRadius: '999px',
-            background: isLast ? '#ff7a00' : '#1269ff',
-          },
-        }),
-        React.createElement('div', {
-          style: {
-            fontSize: isFirst ? '38px' : '36px',
-            lineHeight: 1.34,
-            fontWeight: 500,
-            whiteSpace: 'pre-wrap',
-            maxWidth: '880px',
-          },
-        }, slide.body),
-      ),
-      React.createElement(
-        'div',
-        { style: { display: 'flex', alignItems: 'center', gap: '14px', fontSize: '24px', fontWeight: 700 } },
-        React.createElement('div', {
-          style: { width: '18px', height: '18px', borderRadius: '999px', background: '#1269ff' },
-        }),
-        React.createElement('div', {
-          style: { width: '18px', height: '18px', borderRadius: '999px', background: '#ff7a00' },
-        }),
-
-      ),
-    ),
-  );
+  return el('div', { style: {
+    width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
+    position: 'relative', overflow: 'hidden', background: '#FFFFFF',
+    color: '#0A101C', fontFamily: 'Arial, sans-serif', padding: '62px 68px',
+  } },
+    el('div', { style: { position: 'absolute', width: 430, height: 430,
+      borderRadius: '50%', background: navy, top: -260, right: -85 } }),
+    el('div', { style: { position: 'absolute', width: 300, height: 300,
+      borderRadius: '50%', background: navy, bottom: -232, left: -100 } }),
+    el('div', { style: { position: 'absolute', width: 270, height: 270,
+      borderRadius: '50%', background: '#EAF0F8', bottom: -185, right: -112 } }),
+    el('div', { style: { display: 'flex', height: 54, flexShrink: 0,
+      alignItems: 'center', justifyContent: 'space-between' } },
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: 20 } },
+        el('div', { style: { fontSize: 28, fontWeight: 600, letterSpacing: '0.08em' } }, label),
+        el('div', { style: { width: 88, height: 5, borderRadius: 3, background: '#2563EB' } })),
+      el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center',
+        border: '2px solid #FFFFFF', borderRadius: 28, width: 112, height: 48,
+        color: '#FFFFFF', fontSize: 26, fontWeight: 600 } },
+        `${number}/${String(total).padStart(2, '0')}`)),
+    el('div', { style: { display: 'flex', flexDirection: 'column', marginTop: 75,
+      gap: 30, width: '100%' } },
+      el('div', { style: { fontSize: titleSize, lineHeight: 1.08, fontWeight: 800,
+        letterSpacing: '-0.035em', width: '100%', wordBreak: 'break-word' } }, title),
+      el('div', { style: { display: 'flex', alignItems: 'center', gap: 22 } },
+        el('div', { style: { width: 100, height: 100, display: 'flex',
+          alignItems: 'center', justifyContent: 'center', borderRadius: 24,
+          background: '#EEF2F8', flexShrink: 0 } },
+          el('svg', { width: 55, height: 55, viewBox: '0 0 24 24', fill: 'none',
+            stroke: navy, strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' },
+            ...glyph.map((d, i) => el('path', { key: i, d })))),
+        el('div', { style: { width: 74, height: 49, display: 'flex', alignItems: 'center',
+          justifyContent: 'center', background: navy, color: '#FFFFFF',
+          borderRadius: 15, fontWeight: 700, fontSize: 28 } }, number),
+        el('div', { style: { flexGrow: 1, height: 2, background: '#DDE4EE' } })),
+      el('div', { style: { fontSize: bodySize, lineHeight: 1.36, fontWeight: 400,
+        whiteSpace: 'pre-wrap', wordBreak: 'break-word', width: '100%' } }, body)));
 }
 
 async function renderSlidePng(slide, index, total) {
   const response = new ImageResponse(slideNode(slide, index, total), {
     width: 1080,
-    height: 1350,
+    height: 1080,
   });
-  return Buffer.from(await response.arrayBuffer());
+  const image = Buffer.from(await response.arrayBuffer());
+  if (image.length < 24 || image.readUInt32BE(16) !== 1080 || image.readUInt32BE(20) !== 1080) {
+    throw new Error('Telegram slide must be a 1080 × 1080 PNG');
+  }
+  return image;
 }
 
 function assertTelegramSlideMedia(item, images) {
